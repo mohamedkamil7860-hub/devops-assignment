@@ -1,103 +1,70 @@
 name: Deploy Service Dashboard
- 
+
 on:
-
   push:
-
     branches:
-
       - main
- 
+
 env:
-
   SITE_DIR: site
- 
+
 permissions:
-
   contents: read
-
   pages: write
-
   id-token: write
- 
+
 jobs:
- 
+
   validate:
- 
+
     runs-on: ubuntu-latest
- 
+
     steps:
- 
+
       - name: Checkout Repository
-
         uses: actions/checkout@v4
- 
+
       - name: Validate Required Files
-
         run: |
-
           for file in index.html styles.css app.js
-
           do
-
             if [ ! -s "$SITE_DIR/$file" ]; then
-
               echo "ERROR: Missing or empty $file"
-
               exit 1
-
             fi
-
           done
- 
+
       - name: Validate Heading
-
         run: |
-
           grep -q "Service Status Dashboard" $SITE_DIR/index.html || \
-
           (echo "ERROR: Required heading not found" && exit 1)
- 
+
       - name: Validate Form ID
-
         run: |
-
           grep -q 'id="incident-form"' $SITE_DIR/index.html || \
-
           (echo "ERROR: incident-form ID missing" && exit 1)
- 
+
       - name: Validate JavaScript Syntax
-
         run: |
-
           node --check $SITE_DIR/app.js
- 
+
       - name: Upload Pages Artifact
-
         uses: actions/upload-pages-artifact@v3
-
         with:
-
           path: site
- 
+
   deploy:
- 
+
     needs: validate
- 
+
     runs-on: ubuntu-latest
- 
+
     environment:
-
       name: github-pages
-
       url: ${{ steps.deployment.outputs.page_url }}
- 
+
     steps:
- 
+
       - name: Deploy to GitHub Pages
-
         id: deployment
-
         uses: actions/deploy-pages@v4
- 
- 
