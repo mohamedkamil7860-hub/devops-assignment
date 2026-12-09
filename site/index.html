@@ -1,35 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Service Status Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Status Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+<div class="container">
 
-body {
-    font-family: Arial, sans-serif;
-    background: #e9eff8;
-    margin: 0;
-    padding: 10px;
-    color: #1c293e;
-}
+    <header>
+        <div>
+            <h1>Service Status Dashboard</h1>
+            <p>IT Operations · Demo Environment</p>
+        </div>
 
-.dashboard {
-    max-width: 900px;
-    margin: auto;
-    background: #f4f6fa;
-    border: 1px solid #aabbd0;
-    border-radius: 16px;
-    overflow: hidden;
-}
+        <span class="release">Release v2</span>
+    </header>
 
-header {
-    background: #19283a;
-    color: #fff;
-    padding: 20px;
-    text-align: center;
-}
+    <section class="alert">
+        Some services are affected
+    </section>
+
+    <section class="summary">
+
+        <div class="card operational">
+            <h3>2</h3>
+            <p>Operational</p>
+        </div>
+
+        <div class="card degraded">
+            <h3>0</h3>
+            <p>Degraded</p>
+        </div>
+
+        <div class="card outage">
+            <h3>1</h3>
+            <p>Outage</p>
+        </div>
+
+    </section>
+
+    <section class="services">
+
+        <div class="filter-row">
+
+            <h2>Service Status</h2>
+
+            <div>
+                <label for="statusFilter">Filter by status</label>
+
+                <select id="statusFilter">
+                    <option value="all">All statuses</option>
+                    <option value="Operational">Operational</option>
+                    <option value="Degraded">Degraded</option>
+                    <option value="Outage">Outage</option>
+                </select>
+            </div>
+
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Latest Update</th>
+                </tr>
+            </thead>
+
+            <tbody id="serviceTable"></tbody>
+        </table>
+
+        <p id="emptyState" class="hidden">
+            No services match this status.
+        </p>
+
+    </section>
+
+    <section class="incident-section">
+
+        <h2>Report an Incident</h2>
+
+        <form id="incident-form">
+
+            <div class="form-group">
+                <label for="service">Service</label>
+
+                <select id="service">
+                    <option value="">Select a service</option>
+                    <option>Employee Portal</option>
+                    <option>Payments API</option>
+                    <option>Notification Service</option>
+                </select>
+
+                <span id="serviceError" class="error"></span>
+            </div>
+
+            <div class="form-group">
+
+                <label for="summary">
+                    Incident Summary
+                </label>
+
+                <textarea
+                    id="summary"
+                    rows="4"
+                    placeholder="Describe what happened">
+                </textarea>
+
+                <span id="summaryError" class="error"></span>
+
+            </div>
+
+            <button type="submit">
+                Submit Demo Report
+            </button>
+
+            <div id="message"></div>
+
+        </form>
+
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
