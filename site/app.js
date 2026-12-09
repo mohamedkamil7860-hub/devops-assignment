@@ -6,8 +6,8 @@ const services = [
     },
     {
         name: "Payments API",
-        status: "Operational",
-        update: "Payment confirmations are back to normal."
+        status: "Degraded",
+        update: "Payment confirmations may take longer than usual."
     },
     {
         name: "Notification Service",
@@ -22,23 +22,23 @@ const emptyState = document.getElementById("emptyState");
 
 function renderServices(selectedStatus = "all") {
 
-    tableBody.innerHTML = "";
-
-    let filteredServices = services;
+    let filtered = services;
 
     if (selectedStatus !== "all") {
-        filteredServices = services.filter(
+        filtered = services.filter(
             service => service.status === selectedStatus
         );
     }
 
-    if (filteredServices.length === 0) {
+    tableBody.innerHTML = "";
+
+    if (filtered.length === 0) {
         emptyState.classList.remove("hidden");
     } else {
         emptyState.classList.add("hidden");
     }
 
-    filteredServices.forEach(service => {
+    filtered.forEach(service => {
 
         const row = document.createElement("tr");
 
@@ -64,21 +64,16 @@ filter.addEventListener("change", () => {
 
 const form = document.getElementById("incident-form");
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
     const service = document.getElementById("service").value;
     const summary = document.getElementById("summary").value.trim();
 
-    const serviceError =
-        document.getElementById("serviceError");
-
-    const summaryError =
-        document.getElementById("summaryError");
-
-    const message =
-        document.getElementById("message");
+    const serviceError = document.getElementById("serviceError");
+    const summaryError = document.getElementById("summaryError");
+    const message = document.getElementById("message");
 
     serviceError.textContent = "";
     summaryError.textContent = "";
@@ -87,12 +82,14 @@ form.addEventListener("submit", (event) => {
     let valid = true;
 
     if (!service) {
-        serviceError.textContent =
-            "Please select a service.";
+        serviceError.textContent = "Please select a service.";
         valid = false;
     }
 
-    if (summary.length < 10 || summary.length > 120) {
+    if (
+        summary.length < 10 ||
+        summary.length > 120
+    ) {
         summaryError.textContent =
             "Summary must be between 10 and 120 characters.";
         valid = false;
@@ -103,7 +100,6 @@ form.addEventListener("submit", (event) => {
     }
 
     message.style.color = "green";
-
     message.textContent =
         `Demo report accepted for ${service}`;
 

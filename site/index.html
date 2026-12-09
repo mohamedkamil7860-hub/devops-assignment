@@ -15,8 +15,7 @@
             <h1>Service Status Dashboard</h1>
             <p>IT Operations · Demo Environment</p>
         </div>
-
-        <span class="release">Release v2</span>
+        <span class="release">Release v1</span>
     </header>
 
     <section class="alert">
@@ -24,14 +23,13 @@
     </section>
 
     <section class="summary">
-
         <div class="card operational">
-            <h3>2</h3>
+            <h3>1</h3>
             <p>Operational</p>
         </div>
 
         <div class="card degraded">
-            <h3>0</h3>
+            <h3>1</h3>
             <p>Degraded</p>
         </div>
 
@@ -39,18 +37,15 @@
             <h3>1</h3>
             <p>Outage</p>
         </div>
-
     </section>
 
     <section class="services">
 
         <div class="filter-row">
-
             <h2>Service Status</h2>
 
             <div>
                 <label for="statusFilter">Filter by status</label>
-
                 <select id="statusFilter">
                     <option value="all">All statuses</option>
                     <option value="Operational">Operational</option>
@@ -58,16 +53,15 @@
                     <option value="Outage">Outage</option>
                 </select>
             </div>
-
         </div>
 
         <table>
             <thead>
-                <tr>
-                    <th>Service</th>
-                    <th>Status</th>
-                    <th>Latest Update</th>
-                </tr>
+            <tr>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Latest Update</th>
+            </tr>
             </thead>
 
             <tbody id="serviceTable"></tbody>
@@ -80,7 +74,6 @@
     </section>
 
     <section class="incident-section">
-
         <h2>Report an Incident</h2>
 
         <form id="incident-form">
@@ -99,24 +92,18 @@
             </div>
 
             <div class="form-group">
-
-                <label for="summary">
-                    Incident Summary
-                </label>
+                <label for="summary">Incident Summary</label>
 
                 <textarea
                     id="summary"
                     rows="4"
-                    placeholder="Describe what happened">
+                    placeholder="Describe what happened (10-120 characters)">
                 </textarea>
 
                 <span id="summaryError" class="error"></span>
-
             </div>
 
-            <button type="submit">
-                Submit Demo Report
-            </button>
+            <button type="submit">Submit Demo Report</button>
 
             <div id="message"></div>
 
@@ -127,6 +114,5 @@
 </div>
 
 <script src="app.js"></script>
-
 </body>
 </html>
